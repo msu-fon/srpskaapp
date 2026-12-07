@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Srpski">
+<meta name="theme-color" content="#1a0a00">
+<title>Srpski — Serbian for Johann</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#140800;--surface:#231508;--surface2:#3a2210;--border:#5c3a1e;
+  --accent:#e8732a;--accent2:#c9a84c;--accent3:#4caf7d;--accent4:#e05c7e;
+  --text:#fdf0e0;--text2:#c9a87a;--text3:#8a6040;
+  --gold:#f0c040;--rose:#e05c7e;--green:#4caf7d;--blue:#5b9bd5;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-top:env(safe-area-inset-top)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+
+/* Warm background glow */
+.glow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.glow::before{content:'';position:absolute;top:-30%;left:-10%;width:50%;height:60%;background:radial-gradient(ellipse,rgba(232,115,42,0.07) 0%,transparent 70%);animation:g1 9s ease-in-out infinite alternate}
+.glow::after{content:'';position:absolute;bottom:-20%;right:-10%;width:60%;height:50%;background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 70%);animation:g2 11s ease-in-out infinite alternate}
+@keyframes g1{0%{transform:translate(0,0)}100%{transform:translate(8%,12%)}}
+@keyframes g2{0%{transform:translate(0,0)}100%{transform:translate(-6%,-10%)}}
+.content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+
+/* HOME */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+.logo-area{text-align:center;margin-bottom:1.5rem}
+.flag{font-size:3rem;margin-bottom:0.5rem}
+.logo{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px}
+.tagline{color:var(--text2);font-size:0.85rem;margin-top:0.25rem}
+.badges{display:flex;gap:0.5rem;justify-content:center;margin-top:0.75rem;flex-wrap:wrap}
+.badge{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:99px;font-weight:600;border:1px solid}
+.badge-orange{background:rgba(232,115,42,0.1);color:var(--accent);border-color:rgba(232,115,42,0.3)}
+.badge-gold{background:rgba(201,168,76,0.1);color:var(--accent2);border-color:rgba(201,168,76,0.3)}
+.badge-green{background:rgba(76,175,125,0.1);color:var(--accent3);border-color:rgba(76,175,125,0.3)}
+
+.section-title{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;color:var(--text3);text-transform:uppercase;align-self:flex-start;margin-bottom:0.5rem;margin-top:1rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;width:100%}
+.mode{border-radius:1rem;padding:1rem;cursor:pointer;transition:transform 0.15s,opacity 0.15s;border:1px solid rgba(255,255,255,0.08);background:var(--surface)}
+.mode:active{transform:scale(0.96);opacity:0.9}
+.mode.full{grid-column:span 2}
+.mode-icon{font-size:1.4rem;margin-bottom:0.3rem}
+.mode-label{font-weight:700;font-size:0.85rem;color:var(--text)}
+.mode-desc{font-size:0.7rem;color:var(--text2);margin-top:0.1rem}
+.mode-orange{border-color:rgba(232,115,42,0.3);background:linear-gradient(135deg,rgba(232,115,42,0.12),rgba(201,168,76,0.08))}
+.mode-gold{border-color:rgba(201,168,76,0.3);background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(232,115,42,0.08))}
+.mode-green{border-color:rgba(76,175,125,0.3);background:linear-gradient(135deg,rgba(76,175,125,0.12),rgba(201,168,76,0.08))}
+.mode-blue{border-color:rgba(91,155,213,0.3);background:linear-gradient(135deg,rgba(91,155,213,0.12),rgba(76,175,125,0.08))}
+.mode-rose{border-color:rgba(224,92,126,0.3);background:linear-gradient(135deg,rgba(224,92,126,0.12),rgba(232,115,42,0.08))}
+.mode-purple{border-color:rgba(149,117,205,0.3);background:linear-gradient(135deg,rgba(149,117,205,0.12),rgba(91,155,213,0.08))}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;background:rgba(20,8,0,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.back-btn{color:var(--text2);font-size:0.85rem;font-weight:600;background:none;border:none;cursor:pointer;padding:0.25rem}
+.header-title{font-weight:700;font-size:0.9rem;color:var(--text)}
+.stats{display:flex;gap:0.5rem;align-items:center}
+.streak{font-size:0.7rem;background:rgba(240,192,64,0.15);color:var(--gold);padding:0.2rem 0.5rem;border-radius:99px;font-weight:700;border:1px solid rgba(240,192,64,0.3)}
+.score-text{font-size:0.8rem;font-weight:600;color:var(--text2)}
+.pct{font-size:0.7rem;padding:0.2rem 0.5rem;border-radius:99px;font-weight:700}
+.pct-good{background:rgba(76,175,125,0.15);color:var(--green);border:1px solid rgba(76,175,125,0.3)}
+.pct-mid{background:rgba(240,192,64,0.15);color:var(--gold);border:1px solid rgba(240,192,64,0.3)}
+.pct-low{background:rgba(224,92,126,0.15);color:var(--rose);border:1px solid rgba(224,92,126,0.3)}
+.progress-bar{height:2px;background:var(--surface2)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.5s}
+
+/* EXERCISE */
+.exercise-area{flex:1;display:flex;align-items:center;justify-content:center;padding:1.25rem;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+.exercise{display:flex;flex-direction:column;align-items:center;gap:1.25rem;width:100%;max-width:360px}
+.ex-tag{font-size:0.7rem;font-weight:700;padding:0.25rem 0.75rem;border-radius:99px;letter-spacing:0.05em;text-transform:uppercase}
+.tag-orange{background:rgba(232,115,42,0.15);color:var(--accent);border:1px solid rgba(232,115,42,0.3)}
+.tag-gold{background:rgba(201,168,76,0.15);color:var(--accent2);border:1px solid rgba(201,168,76,0.3)}
+.tag-green{background:rgba(76,175,125,0.15);color:var(--accent3);border:1px solid rgba(76,175,125,0.3)}
+.tag-blue{background:rgba(91,155,213,0.15);color:var(--blue);border:1px solid rgba(91,155,213,0.3)}
+.tag-rose{background:rgba(224,92,126,0.15);color:var(--rose);border:1px solid rgba(224,92,126,0.3)}
+.tag-purple{background:rgba(149,117,205,0.15);color:#9575cd;border:1px solid rgba(149,117,205,0.3)}
+
+.prompt{font-size:2rem;font-weight:800;color:var(--text);text-align:center;line-height:1.2}
+.sub-prompt{font-size:0.9rem;color:var(--text2);text-align:center}
+.hint{font-size:0.8rem;color:var(--text3);text-align:center}
+.example-sentence{font-size:0.8rem;color:var(--text2);font-style:italic;text-align:center;padding:0 0.5rem;line-height:1.5}
+
+/* Options */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;width:100%}
+.option{padding:0.85rem 0.75rem;border-radius:0.75rem;border:1px solid var(--border);text-align:center;cursor:pointer;transition:all 0.15s;font-size:0.85rem;font-weight:600;color:var(--text);background:var(--surface)}
+.option:active:not(.answered){background:var(--surface2)}
+.opt-correct{border-color:var(--green)!important;background:rgba(76,175,125,0.15)!important;color:var(--green)!important}
+.opt-wrong{border-color:var(--rose)!important;background:rgba(224,92,126,0.15)!important;color:var(--rose)!important}
+.opt-dim{opacity:0.35}
+
+/* Gender buttons */
+.gender-btns{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center}
+.gender-btn{padding:0.85rem 1.1rem;border-radius:0.75rem;border:1px solid var(--border);text-align:center;cursor:pointer;font-size:0.95rem;font-weight:700;color:var(--text);background:var(--surface);transition:all 0.15s;min-width:4.5rem}
+.gender-btn:active:not(.answered){background:var(--surface2)}
+
+/* Flashcard */
+.flashcard{width:100%;height:200px;border-radius:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border);background:var(--surface);transition:all 0.3s;padding:1.5rem}
+.flashcard:active{transform:scale(0.97)}
+.flash-word{font-size:2rem;font-weight:800;color:var(--text);text-align:center}
+.flash-translation{font-size:1.1rem;font-weight:600;color:var(--accent);margin-top:0.5rem}
+.flash-hint{font-size:0.75rem;color:var(--text3);margin-top:0.5rem}
+.flash-example{font-size:0.75rem;color:var(--text2);font-style:italic;margin-top:0.75rem;text-align:center;line-height:1.4}
+.flipped{background:linear-gradient(135deg,rgba(232,115,42,0.12),rgba(201,168,76,0.08));border-color:rgba(232,115,42,0.3)}
+
+/* Input */
+.text-input{width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:0.75rem;text-align:center;font-size:1.1rem;outline:none;background:var(--surface);color:var(--text);transition:border-color 0.2s}
+.text-input:focus{border-color:var(--accent)}
+.text-input:disabled{opacity:0.6}
+
+/* Buttons */
+.btn{padding:0.65rem 1.75rem;border-radius:99px;border:none;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.15s}
+.btn:active{transform:scale(0.96)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a0a00}
+.btn-dark{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+
+/* Result */
+.result{font-size:0.9rem;font-weight:700}
+.result-ok{color:var(--green)}
+.result-fail{color:var(--rose)}
+.detail{font-size:0.75rem;color:var(--text3);font-style:italic;text-align:center}
+
+/* Match */
+.match-area{display:flex;gap:0.75rem;width:100%;justify-content:center}
+.match-col{display:flex;flex-direction:column;gap:0.4rem}
+.match-item{padding:0.5rem 0.6rem;border-radius:0.5rem;text-align:center;font-size:0.78rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all 0.15s;min-width:8rem}
+.match-item:active:not(.m-done){background:var(--surface2)}
+.m-sel{border-color:var(--accent)!important;background:rgba(232,115,42,0.15)!important;color:var(--accent)!important}
+.m-done{border-color:var(--green)!important;background:rgba(76,175,125,0.1)!important;color:var(--green)!important;opacity:0.6}
+.m-wrong{border-color:var(--rose)!important;background:rgba(224,92,126,0.1)!important}
+
+/* LESSONS */
+.lessons-screen{flex:1;display:flex;flex-direction:column}
+.lessons-list{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.6rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
+.lesson-card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:1rem}
+.lesson-card:active{background:var(--surface2)}
+.lesson-num{width:2.5rem;height:2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0}
+.lesson-info{flex:1}
+.lesson-title{font-weight:700;font-size:0.9rem;color:var(--text)}
+.lesson-desc{font-size:0.75rem;color:var(--text2);margin-top:0.15rem}
+.lesson-arrow{color:var(--text3);font-size:0.9rem}
+
+/* Lesson content */
+.lesson-content{flex:1;overflow-y:auto;padding:1.25rem;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+.lesson-title-big{font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:0.25rem}
+.lesson-subtitle{font-size:0.85rem;color:var(--text2);margin-bottom:1.5rem}
+.gram-section{margin-bottom:1.5rem}
+.gram-heading{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.6rem}
+.gram-box{background:var(--surface);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:0.6rem}
+.gram-box p{font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:0.5rem}
+.gram-box p:last-child{margin-bottom:0}
+.gram-rule{font-size:0.85rem;color:var(--text);font-weight:600;padding:0.5rem 0.75rem;background:rgba(232,115,42,0.08);border-left:3px solid var(--accent);border-radius:0 0.5rem 0.5rem 0;margin:0.5rem 0}
+.gram-table{width:100%;border-collapse:collapse;font-size:0.8rem}
+.gram-table th{text-align:left;color:var(--text3);font-weight:600;padding:0.4rem 0.5rem;border-bottom:1px solid var(--border)}
+.gram-table td{padding:0.4rem 0.5rem;color:var(--text);border-bottom:1px solid rgba(92,58,30,0.4)}
+.gram-table td:first-child{color:var(--accent);font-weight:600}
+.gram-table tr:last-child td{border-bottom:none}
+.alpha-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem}
+.alpha-item{background:var(--surface2);border-radius:0.5rem;padding:0.4rem;text-align:center}
+.alpha-letter{font-size:1.1rem;font-weight:800;color:var(--accent)}
+.alpha-sound{font-size:0.7rem;color:var(--text2);margin-top:0.1rem}
+.tip-box{background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.3);border-radius:0.75rem;padding:0.75rem 1rem;margin-top:0.75rem}
+.tip-box p{font-size:0.8rem;color:var(--gold);line-height:1.6}
+.culture-box{background:rgba(232,115,42,0.08);border:1px solid rgba(232,115,42,0.25);border-radius:0.75rem;padding:0.75rem 1rem;margin-top:0.75rem}
+.culture-box p{font-size:0.8rem;color:var(--accent2);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="glow"></div>
+<div class="content" id="app"></div>
+</div>
+<script>
+// ═══════════════════════════════════════════
+// VOCABULARY DATABASE
+// ═══════════════════════════════════════════
+
+const WORDS = [
+  // GREETINGS
+  {sr:"Zdravo",en:"Hello",cat:"greetings",ex:"Zdravo! Kako si?",note:"Works any time of day"},
+  {sr:"Dobar dan",en:"Good day",cat:"greetings",ex:"Dobar dan, drago mi je.",note:"Formal greeting"},
+  {sr:"Dobro jutro",en:"Good morning",cat:"greetings",ex:"Dobro jutro! Kako si spavao?",note:""},
+  {sr:"Dobro veče",en:"Good evening",cat:"greetings",ex:"Dobro veče svima!",note:""},
+  {sr:"Laku noć",en:"Good night",cat:"greetings",ex:"Laku noć i slatke snove.",note:"Literally 'easy night'"},
+  {sr:"Čao",en:"Bye / Hi (informal)",cat:"greetings",ex:"Čao, vidimo se sutra!",note:"Very common, like Italian 'ciao'"},
+  {sr:"Da",en:"Yes",cat:"greetings",ex:"Da, naravno.",note:""},
+  {sr:"Ne",en:"No",cat:"greetings",ex:"Ne, hvala.",note:""},
+  {sr:"Hvala",en:"Thank you",cat:"greetings",ex:"Hvala puno!",note:""},
+  {sr:"Molim",en:"Please / You're welcome",cat:"greetings",ex:"Molim, uđi. / Hvala! – Molim!",note:"Used for both!"},
+  {sr:"Izvinite",en:"Excuse me / Sorry",cat:"greetings",ex:"Izvinite, gde je stanica?",note:"Formal; 'izvini' is informal"},
+  {sr:"Nema na čemu",en:"Don't mention it",cat:"greetings",ex:"Hvala! – Nema na čemu.",note:"Literally 'there's nothing to it'"},
+
+  // NOUNS - masculine
+  {sr:"čovek",en:"man / person",cat:"nouns",gender:"m",pl:"ljudi",ex:"Čovek čita novine.",note:"Irregular plural: 'ljudi'"},
+  {sr:"pas",en:"dog",cat:"nouns",gender:"m",pl:"psi",ex:"Pas je moj prijatelj.",note:""},
+  {sr:"grad",en:"city",cat:"nouns",gender:"m",pl:"gradovi",ex:"Beograd je veliki grad.",note:""},
+  {sr:"hleb",en:"bread",cat:"nouns",gender:"m",pl:"hlebovi",ex:"Svež hleb miriše lepo.",note:""},
+  {sr:"dan",en:"day",cat:"nouns",gender:"m",pl:"dani",ex:"Lep je dan danas.",note:""},
+  {sr:"prijatelj",en:"friend (male)",cat:"nouns",gender:"m",pl:"prijatelji",ex:"On je moj dobar prijatelj.",note:""},
+  {sr:"brat",en:"brother",cat:"nouns",gender:"m",pl:"braća",ex:"Moj brat živi u Beogradu.",note:"Irregular plural"},
+  {sr:"otac",en:"father",cat:"nouns",gender:"m",pl:"očevi",ex:"Moj otac je dobar čovek.",note:""},
+  {sr:"sin",en:"son",cat:"nouns",gender:"m",pl:"sinovi",ex:"Ima dva sina.",note:""},
+  {sr:"sto",en:"table",cat:"nouns",gender:"m",pl:"stolovi",ex:"Sedi za sto.",note:""},
+  {sr:"burek",en:"burek (pastry)",cat:"nouns",gender:"m",pl:"bureci",ex:"Burek sa sirom je ukusan.",note:"🥐 Serbian staple!"},
+  {sr:"ajvar",en:"ajvar (pepper spread)",cat:"nouns",gender:"m",pl:"ajvari",ex:"Domaći ajvar je najbolji.",note:"🫙 Must-try in Serbia!"},
+
+  // NOUNS - feminine
+  {sr:"žena",en:"woman",cat:"nouns",gender:"f",pl:"žene",ex:"Žena čita knjigu.",note:""},
+  {sr:"knjiga",en:"book",cat:"nouns",gender:"f",pl:"knjige",ex:"Volim da čitam knjige.",note:""},
+  {sr:"voda",en:"water",cat:"nouns",gender:"f",pl:"vode",ex:"Daj mi čašu vode.",note:""},
+  {sr:"kuća",en:"house",cat:"nouns",gender:"f",pl:"kuće",ex:"Kuća je lepa.",note:""},
+  {sr:"majka",en:"mother",cat:"nouns",gender:"f",pl:"majke",ex:"Moja majka voli kafu.",note:""},
+  {sr:"sestra",en:"sister",cat:"nouns",gender:"f",pl:"sestre",ex:"Moja sestra je lepa.",note:""},
+  {sr:"kafa",en:"coffee",cat:"nouns",gender:"f",pl:"kafe",ex:"Hoćeš li kafu?",note:"☕ Serbians love coffee!"},
+  {sr:"prijateljica",en:"friend (female)",cat:"nouns",gender:"f",pl:"prijateljice",ex:"Ona je moja drugarica.",note:""},
+  {sr:"rakija",en:"rakija (brandy)",cat:"nouns",gender:"f",pl:"rakije",ex:"Rakija je srpsko piće.",note:"🥃 Serbia's national drink!"},
+  {sr:"sarma",en:"stuffed cabbage",cat:"nouns",gender:"f",pl:"sarme",ex:"Mama pravi dobru sarmu.",note:"🥬 Traditional Serbian dish"},
+  {sr:"noć",en:"night",cat:"nouns",gender:"f",pl:"noći",ex:"Noć je tiha.",note:""},
+  {sr:"zemlja",en:"country / earth",cat:"nouns",gender:"f",pl:"zemlje",ex:"Srbija je lepa zemlja.",note:""},
+
+  // NOUNS - neuter
+  {sr:"dete",en:"child",cat:"nouns",gender:"n",pl:"deca",ex:"Dete se igra.",note:"Irregular plural: 'deca'"},
+  {sr:"vino",en:"wine",cat:"nouns",gender:"n",pl:"vina",ex:"Srpsko vino je odlično.",note:"🍷"},
+  {sr:"pivo",en:"beer",cat:"nouns",gender:"n",pl:"piva",ex:"Jedno pivo, molim.",note:"🍺"},
+  {sr:"jutro",en:"morning",cat:"nouns",gender:"n",pl:"jutra",ex:"Jutro je moje omiljeno doba.",note:""},
+  {sr:"veče",en:"evening",cat:"nouns",gender:"n",pl:"večeri",ex:"Lepo veče, zar ne?",note:""},
+  {sr:"mesto",en:"place",cat:"nouns",gender:"n",pl:"mesta",ex:"Ovo je lepo mesto.",note:""},
+  {sr:"more",en:"sea",cat:"nouns",gender:"n",pl:"mora",ex:"Idemo na more!",note:""},
+
+  // ADJECTIVES
+  {sr:"dobar",en:"good",cat:"adj",forms:{m:"dobar",f:"dobra",n:"dobro"},ex:"Dobar dan! / Dobra knjiga.",note:"Changes by gender"},
+  {sr:"veliki",en:"big / large",cat:"adj",forms:{m:"veliki",f:"velika",n:"veliko"},ex:"Beograd je veliki grad.",note:""},
+  {sr:"mali",en:"small",cat:"adj",forms:{m:"mali",f:"mala",n:"malo"},ex:"Malo dete spava.",note:""},
+  {sr:"lep",en:"beautiful / nice",cat:"adj",forms:{m:"lep",f:"lepa",n:"lepo"},ex:"Lepa je Srbija!",note:"Very common adjective"},
+  {sr:"star",en:"old",cat:"adj",forms:{m:"star",f:"stara",n:"staro"},ex:"Star čovek hoda polako.",note:""},
+  {sr:"mlad",en:"young",cat:"adj",forms:{m:"mlad",f:"mlada",n:"mlado"},ex:"Mlada žena se smeje.",note:""},
+  {sr:"topao",en:"warm",cat:"adj",forms:{m:"topao",f:"topla",n:"toplo"},ex:"Voda je topla.",note:"m/f different"},
+  {sr:"hladan",en:"cold",cat:"adj",forms:{m:"hladan",f:"hladna",n:"-hladno"},ex:"Pivo je hladno.",note:""},
+  {sr:"ukusan",en:"tasty / delicious",cat:"adj",forms:{m:"ukusan",f:"ukusna",n:"ukusno"},ex:"Sarma je ukusna!",note:"You'll use this a lot!"},
+  {sr:"skup",en:"expensive",cat:"adj",forms:{m:"skup",f:"skupa",n:"skupo"},ex:"Ovo je skupo.",note:""},
+  {sr:"jeftin",en:"cheap",cat:"adj",forms:{m:"jeftin",f:"jeftina",n:"jeftino"},ex:"Tržnica je jeftina.",note:""},
+  {sr:"zanimljiv",en:"interesting",cat:"adj",forms:{m:"zanimljiv",f:"zanimljiva",n:"zanimljivo"},ex:"Srpski jezik je zanimljiv.",note:""},
+
+  // VERBS
+  {sr:"biti",en:"to be",cat:"verbs",conj:{ja:"sam",ti:"si",on:"je",mi:"smo",vi:"ste",oni:"su"},ex:"Ja sam iz Nemačke.",note:"Most important verb! Often dropped"},
+  {sr:"imati",en:"to have",cat:"verbs",conj:{ja:"imam",ti:"imaš",on:"ima",mi:"imamo",vi:"imate",oni:"imaju"},ex:"Imam brata.",note:""},
+  {sr:"ići",en:"to go",cat:"verbs",conj:{ja:"idem",ti:"ideš",on:"ide",mi:"idemo",vi:"idete",oni:"idu"},ex:"Idemo u kafanu!",note:""},
+  {sr:"doći",en:"to come",cat:"verbs",conj:{ja:"dođem",ti:"dođeš",on:"dođe",mi:"dođemo",vi:"dođete",oni:"dođu"},ex:"Dođi kod mene!",note:""},
+  {sr:"govoriti",en:"to speak",cat:"verbs",conj:{ja:"govorim",ti:"govoriš",on:"govori",mi:"govorimo",vi:"govorite",oni:"govore"},ex:"Govorim malo srpski.",note:""},
+  {sr:"jesti",en:"to eat",cat:"verbs",conj:{ja:"jedem",ti:"jedeš",on:"jede",mi:"jedemo",vi:"jedete",oni:"jedu"},ex:"Jedemo sarmu za ručak.",note:""},
+  {sr:"piti",en:"to drink",cat:"verbs",conj:{ja:"pijem",ti:"piješ",on:"pije",mi:"pijemo",vi:"pijete",oni:"piju"},ex:"Pijem kafu svako jutro.",note:""},
+  {sr:"spavati",en:"to sleep",cat:"verbs",conj:{ja:"spavam",ti:"spavaš",on:"spava",mi:"spavamo",vi:"spavate",oni:"spavaju"},ex:"Dete spava.",note:"Regular -ati verb"},
+  {sr:"voleti",en:"to love / like",cat:"verbs",conj:{ja:"volim",ti:"voliš",on:"voli",mi:"volimo",vi:"volite",oni:"vole"},ex:"Volim Srbiju!",note:""},
+  {sr:"razumeti",en:"to understand",cat:"verbs",conj:{ja:"razumem",ti:"razumeš",on:"razume",mi:"razumemo",vi:"razumete",oni:"razumeju"},ex:"Ne razumem.",note:"Very useful!"},
+  {sr:"raditi",en:"to work",cat:"verbs",conj:{ja:"radim",ti:"radiš",on:"radi",mi:"radimo",vi:"radite",oni:"rade"},ex:"Radim u Beogradu.",note:""},
+  {sr:"živeti",en:"to live",cat:"verbs",conj:{ja:"živim",ti:"živiš",on:"živi",mi:"živimo",vi:"živite",oni:"žive"},ex:"Živim u Srbiji.",note:""},
+
+  // NUMBERS
+  {sr:"jedan",en:"one (m)",cat:"numbers",ex:"jedan dan",note:"Changes: jedan/jedna/jedno"},
+  {sr:"dva",en:"two",cat:"numbers",ex:"dva brata",note:"dva (m/n) / dve (f)"},
+  {sr:"tri",en:"three",cat:"numbers",ex:"tri sata",note:"Doesn't change"},
+  {sr:"četiri",en:"four",cat:"numbers",ex:"četiri godine",note:""},
+  {sr:"pet",en:"five",cat:"numbers",ex:"pet dana",note:""},
+  {sr:"šest",en:"six",cat:"numbers",ex:"šest meseci",note:""},
+  {sr:"sedam",en:"seven",cat:"numbers",ex:"sedam dana u nedelji",note:""},
+  {sr:"osam",en:"eight",cat:"numbers",ex:"osam sati",note:""},
+  {sr:"devet",en:"nine",cat:"numbers",ex:"devet meseci",note:""},
+  {sr:"deset",en:"ten",cat:"numbers",ex:"deset minuta",note:""},
+  {sr:"dvadeset",en:"twenty",cat:"numbers",ex:"dvadeset godina",note:""},
+  {sr:"sto",en:"one hundred",cat:"numbers",ex:"sto dinara",note:""},
+
+  // FOOD & DRINK
+  {sr:"ćevapi",en:"grilled minced meat rolls",cat:"food",ex:"Ćevapi su moje omiljeno jelo.",note:"🥩 Serbia's most famous dish!"},
+  {sr:"pljeskavica",en:"Serbian burger",cat:"food",ex:"Pljeskavica sa kajmakom, molim.",note:"🍔 Bigger and better!"},
+  {sr:"kajmak",en:"kajmak (clotted cream)",cat:"food",ex:"Sve je bolje sa kajmakom.",note:"🧀 You'll put it on everything"},
+  {sr:"čorba",en:"soup / stew",cat:"food",ex:"Topla čorba greje dušu.",note:""},
+  {sr:"gibanica",en:"cheese and egg pastry",cat:"food",ex:"Gibanica za doručak.",note:"🥧 Classic Serbian breakfast"},
+  {sr:"sladoled",en:"ice cream",cat:"food",ex:"Hoćeš li sladoled?",note:""},
+  {sr:"torta",en:"cake",cat:"food",ex:"Ova torta je savršena.",note:""},
+  {sr:"čaj",en:"tea",cat:"food",ex:"Pijem čaj uveče.",note:""},
+];
+
+const NOUNS = WORDS.filter(w => w.cat === 'nouns');
+const VERBS = WORDS.filter(w => w.cat === 'verbs');
+const ADJS = WORDS.filter(w => w.cat === 'adj');
+
+// ═══════════════════════════════════════════
+// GRAMMAR LESSONS
+// ═══════════════════════════════════════════
+
+const LESSONS = [
+  {
+    id:1, icon:"🔤", color:"rgba(232,115,42,0.2)", textColor:"var(--accent)",
+    title:"Pronunciation & Special Letters",
+    desc:"Č, Ć, Š, Ž and other Serbian sounds",
+    content: `
+      <p class="lesson-title-big">Pronunciation & Special Letters 🔤</p>
+      <p class="lesson-subtitle">Serbian has some special letters, but once you know them, it's very consistent — you always read exactly what you see!</p>
+      <div class="gram-section">
+        <div class="gram-heading">Special Serbian Letters (Latin)</div>
+        <div class="gram-box">
+          <p>Serbian is <strong>phonetic</strong> — every letter has one sound, always. No silent letters!</p>
+        </div>
+        <div class="alpha-grid">
+          <div class="alpha-item"><div class="alpha-letter">Č / č</div><div class="alpha-sound">"ch" in <em>chair</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Ć / ć</div><div class="alpha-sound">softer "ch" (like <em>cheer</em> said gently)</div></div>
+          <div class="alpha-item"><div class="alpha-letter">Š / š</div><div class="alpha-sound">"sh" in <em>shoe</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Ž / ž</div><div class="alpha-sound">"s" in <em>measure</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Đ / đ</div><div class="alpha-sound">soft "dj" like <em>d</em> in <em>dew</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Dž / dž</div><div class="alpha-sound">"j" in <em>jazz</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Lj / lj</div><div class="alpha-sound">"ll" in <em>million</em></div></div>
+          <div class="alpha-item"><div class="alpha-letter">Nj / nj</div><div class="alpha-sound">"ny" in <em>canyon</em></div></div>
+        </div>
+        <div class="tip-box"><p>💡 <strong>Memory trick:</strong> Č is a harder CH (chair), Ć is a softer CH (cheerful whisper). Most learners merge them at first — that's fine!</p></div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Vowels — Always Clear!</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Letter</th><th>Sound</th><th>Example</th></tr>
+            <tr><td>a</td><td>"ah" as in <em>father</em></td><td>da, mama</td></tr>
+            <tr><td>e</td><td>"eh" as in <em>bed</em></td><td>jede, veče</td></tr>
+            <tr><td>i</td><td>"ee" as in <em>see</em></td><td>biti, živim</td></tr>
+            <tr><td>o</td><td>"oh" as in <em>more</em></td><td>dobro, voda</td></tr>
+            <tr><td>u</td><td>"oo" as in <em>moon</em></td><td>ulica, kuća</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Two Scripts!</div>
+        <div class="gram-box">
+          <p>Serbian is written in <strong>both Latin and Cyrillic</strong>. This app uses Latin. Street signs, menus and newspapers use both — you'll see both everywhere in Serbia.</p>
+          <div class="culture-box"><p>🗺️ Younger Serbians tend to use Latin script online and in everyday writing. Cyrillic is used in official documents and is considered the "original" script.</p></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id:2, icon:"♂♀⚧", color:"rgba(201,168,76,0.2)", textColor:"var(--accent2)",
+    title:"Grammatical Gender",
+    desc:"Masculine, feminine & neuter — with a simple trick!",
+    content: `
+      <p class="lesson-title-big">Grammatical Gender ♂♀⚧</p>
+      <p class="lesson-subtitle">Every Serbian noun has a gender. The good news: you can usually guess it from the ending!</p>
+      <div class="gram-section">
+        <div class="gram-heading">The Three Genders</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Gender</th><th>Pronoun</th><th>Typical Ending</th><th>Examples</th></tr>
+            <tr><td>Masculine (muški)</td><td>on (he)</td><td>consonant</td><td>pas, grad, hleb</td></tr>
+            <tr><td>Feminine (ženski)</td><td>ona (she)</td><td>-a</td><td>žena, knjiga, kafa</td></tr>
+            <tr><td>Neuter (srednji)</td><td>ono (it)</td><td>-o or -e</td><td>vino, dete, more</td></tr>
+          </table>
+          <div class="tip-box" style="margin-top:0.75rem"><p>💡 <strong>The trick:</strong> If a noun ends in -a → feminine. If it ends in -o or -e → neuter. If it ends in a consonant → masculine. Works ~90% of the time!</p></div>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Why Does Gender Matter?</div>
+        <div class="gram-box">
+          <p>Gender changes adjective endings. The adjective must "agree" with the noun:</p>
+          <div class="gram-rule">dobar pas (good dog — masc.)</div>
+          <div class="gram-rule">dobra kafa (good coffee — fem.)</div>
+          <div class="gram-rule">dobro vino (good wine — neut.)</div>
+          <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--text3)">This is just like French (bon/bonne) or German (der/die/das).</p>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">🎉 Great News: No Articles!</div>
+        <div class="gram-box">
+          <p>Serbian has <strong>no "a", "an" or "the"</strong>! Context tells you if something is definite or not.</p>
+          <div class="gram-rule">pas = a dog OR the dog</div>
+          <div class="gram-rule">kuća = a house OR the house</div>
+          <div class="culture-box" style="margin-top:0.75rem"><p>🎊 This is a huge relief compared to German, French, or English articles. Enjoy it!</p></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id:3, icon:"🔄", color:"rgba(76,175,125,0.2)", textColor:"var(--accent3)",
+    title:"Verb Conjugation",
+    desc:"How verbs change — regular patterns",
+    content: `
+      <p class="lesson-title-big">Verb Conjugation 🔄</p>
+      <p class="lesson-subtitle">Serbian verbs change by person. Many follow regular patterns — learn one pattern, know many verbs!</p>
+      <div class="gram-section">
+        <div class="gram-heading">Personal Pronouns</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Srpski</th><th>English</th><th>Note</th></tr>
+            <tr><td>ja</td><td>I</td><td>Often dropped!</td></tr>
+            <tr><td>ti</td><td>you (singular)</td><td>Informal</td></tr>
+            <tr><td>on / ona / ono</td><td>he / she / it</td><td></td></tr>
+            <tr><td>mi</td><td>we</td><td></td></tr>
+            <tr><td>vi</td><td>you (plural or formal)</td><td>Polite for 1 person too</td></tr>
+            <tr><td>oni / one / ona</td><td>they (m/f/n)</td><td></td></tr>
+          </table>
+          <div class="tip-box" style="margin-top:0.75rem"><p>💡 <strong>Pro-drop!</strong> Serbian often drops the subject pronoun: "Idem kući" = I'm going home (no "ja" needed — the verb ending tells you!).</p></div>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">BITI — to be (Most Important!)</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Pronoun</th><th>Form</th><th>Example</th></tr>
+            <tr><td>ja</td><td>sam</td><td>Ja sam Johann.</td></tr>
+            <tr><td>ti</td><td>si</td><td>Ti si dobar.</td></tr>
+            <tr><td>on/ona</td><td>je</td><td>Ona je lepa.</td></tr>
+            <tr><td>mi</td><td>smo</td><td>Mi smo prijatelji.</td></tr>
+            <tr><td>vi</td><td>ste</td><td>Vi ste dobrodošli!</td></tr>
+            <tr><td>oni</td><td>su</td><td>Oni su ovde.</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Regular -ati Verbs (spavati, raditi...)</div>
+        <div class="gram-box">
+          <p>Huge group of regular verbs — learn this pattern:</p>
+          <table class="gram-table">
+            <tr><th>Pronoun</th><th>spavati (sleep)</th><th>raditi (work)</th></tr>
+            <tr><td>ja</td><td>spavam</td><td>radim</td></tr>
+            <tr><td>ti</td><td>spavaš</td><td>radiš</td></tr>
+            <tr><td>on/ona</td><td>spava</td><td>radi</td></tr>
+            <tr><td>mi</td><td>spavamo</td><td>radimo</td></tr>
+            <tr><td>vi</td><td>spavate</td><td>radite</td></tr>
+            <tr><td>oni</td><td>spavaju</td><td>rade</td></tr>
+          </table>
+        </div>
+      </div>
+    `
+  },
+  {
+    id:4, icon:"⚖️", color:"rgba(91,155,213,0.2)", textColor:"var(--blue)",
+    title:"The Seven Cases",
+    desc:"How nouns change their endings",
+    content: `
+      <p class="lesson-title-big">The Seven Cases ⚖️</p>
+      <p class="lesson-subtitle">Serbian nouns change their endings depending on their role in the sentence. This takes time — don't panic!</p>
+      <div class="gram-section">
+        <div class="gram-heading">What is a case?</div>
+        <div class="gram-box">
+          <p>A case tells you the grammatical role of a noun. English has traces ("I" vs "me" vs "my"), but Serbian applies this to ALL nouns.</p>
+          <table class="gram-table">
+            <tr><th>Case</th><th>Role</th><th>Example</th></tr>
+            <tr><td>Nominativ</td><td>Subject (does the action)</td><td><em>Pas</em> jede.</td></tr>
+            <tr><td>Genitiv</td><td>Possession, "of"</td><td>Kuća <em>prijatelja</em>.</td></tr>
+            <tr><td>Dativ</td><td>Indirect object, "to/for"</td><td>Dajem <em>prijatelju</em>.</td></tr>
+            <tr><td>Akuzativ</td><td>Direct object (receives action)</td><td>Vidim <em>psa</em>.</td></tr>
+            <tr><td>Vokativ</td><td>Calling someone</td><td><em>Jovane!</em> (Hey, Jovan!)</td></tr>
+            <tr><td>Instrumental</td><td>With/by means of</td><td>Idem <em>autobusom</em>.</td></tr>
+            <tr><td>Lokativ</td><td>Location (always with preposition)</td><td>U <em>gradu</em>.</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Start with just Nominativ!</div>
+        <div class="gram-box">
+          <p>As a beginner, focus only on the <strong>nominative</strong> case at first. You can make yourself understood using just the base form of nouns.</p>
+          <div class="gram-rule">Ja voleti kafa. ← Technically wrong endings, but Serbians WILL understand you!</div>
+          <div class="tip-box"><p>💡 <strong>Encouragement:</strong> Even native English speakers learning Serbian take months to master cases. Start with fixed phrases: "Imam...", "Volim...", "Idem u...". Cases come naturally over time!</p></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id:5, icon:"❓", color:"rgba(224,92,126,0.2)", textColor:"var(--rose)",
+    title:"Question Words",
+    desc:"Ask anything you need to know",
+    content: `
+      <p class="lesson-title-big">Question Words ❓</p>
+      <p class="lesson-subtitle">Learn these and you can ask your way through Serbia!</p>
+      <div class="gram-section">
+        <div class="gram-heading">The Essential Questions</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Srpski</th><th>English</th><th>Example</th></tr>
+            <tr><td>Šta?</td><td>What?</td><td>Šta je ovo?</td></tr>
+            <tr><td>Ko?</td><td>Who?</td><td>Ko si ti?</td></tr>
+            <tr><td>Gde?</td><td>Where?</td><td>Gde je stanica?</td></tr>
+            <tr><td>Kada?</td><td>When?</td><td>Kada idemo?</td></tr>
+            <tr><td>Zašto?</td><td>Why?</td><td>Zašto?!</td></tr>
+            <tr><td>Kako?</td><td>How?</td><td>Kako se kaže...?</td></tr>
+            <tr><td>Koliko?</td><td>How much / many?</td><td>Koliko košta?</td></tr>
+            <tr><td>Koji / koja / koje?</td><td>Which?</td><td>Koji autobus?</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Most Useful Combos</div>
+        <div class="gram-box">
+          <div class="gram-rule">Kako se kaže "Danke" na srpskom? (How do you say "Danke" in Serbian?)</div>
+          <div class="gram-rule">Gde je najbliža kafana? (Where is the nearest kafana?)</div>
+          <div class="gram-rule">Šta preporučujete? (What do you recommend?)</div>
+          <div class="gram-rule">Koliko košta? (How much does it cost?)</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id:6, icon:"💬", color:"rgba(240,192,64,0.2)", textColor:"var(--gold)",
+    title:"Essential Phrases",
+    desc:"Survive and thrive in Serbia!",
+    content: `
+      <p class="lesson-title-big">Essential Phrases 💬</p>
+      <p class="lesson-subtitle">Learn these and Serbians will love you for trying!</p>
+      <div class="gram-section">
+        <div class="gram-heading">Introductions</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Srpski</th><th>English</th></tr>
+            <tr><td>Kako se zoveš?</td><td>What is your name? (informal)</td></tr>
+            <tr><td>Zovem se Johann.</td><td>My name is Johann.</td></tr>
+            <tr><td>Odakle si?</td><td>Where are you from?</td></tr>
+            <tr><td>Ja sam iz Nemačke.</td><td>I am from Germany.</td></tr>
+            <tr><td>Kako si?</td><td>How are you? (informal)</td></tr>
+            <tr><td>Dobro sam, hvala. A ti?</td><td>I'm fine, thanks. And you?</td></tr>
+            <tr><td>Drago mi je!</td><td>Nice to meet you!</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">At the Restaurant / Kafana</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Srpski</th><th>English</th></tr>
+            <tr><td>Mogu li da naručim?</td><td>Can I order?</td></tr>
+            <tr><td>Jedno pivo, molim.</td><td>One beer, please.</td></tr>
+            <tr><td>Šta preporučujete?</td><td>What do you recommend?</td></tr>
+            <tr><td>Ovo je ukusno!</td><td>This is delicious!</td></tr>
+            <tr><td>Račun, molim.</td><td>The bill, please.</td></tr>
+            <tr><td>Živeli!</td><td>Cheers! 🥂</td></tr>
+          </table>
+          <div class="culture-box" style="margin-top:0.75rem"><p>🍻 <strong>"Živeli"</strong> literally means "may you live (long)!" — it's the Serbian toast. Eye contact is important when you say it!</p></div>
+        </div>
+      </div>
+      <div class="gram-section">
+        <div class="gram-heading">Survival Phrases</div>
+        <div class="gram-box">
+          <table class="gram-table">
+            <tr><th>Srpski</th><th>English</th></tr>
+            <tr><td>Ne razumem.</td><td>I don't understand.</td></tr>
+            <tr><td>Možete li sporije?</td><td>Can you speak slower?</td></tr>
+            <tr><td>Govorite li engleski?</td><td>Do you speak English?</td></tr>
+            <tr><td>Gde je WC?</td><td>Where is the toilet?</td></tr>
+            <tr><td>Pomozite mi!</td><td>Help me!</td></tr>
+            <tr><td>Svaka čast!</td><td>Well done! / Respect!</td></tr>
+          </table>
+        </div>
+      </div>
+    `
+  },
+];
+
+// ═══════════════════════════════════════════
+// EXERCISE GENERATORS
+// ═══════════════════════════════════════════
+
+const shuffle = a => {const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const pick = (arr,n,ex) => shuffle(arr.filter(x=>x.sr!==ex)).slice(0,n);
+
+function genFlash() {
+  const w = WORDS[Math.floor(Math.random()*WORDS.length)];
+  return {type:'flash', word:w, dir: Math.random()>0.5 ? 'sr' : 'en'};
+}
+function genMC() {
+  const w = WORDS[Math.floor(Math.random()*WORDS.length)];
+  const dir = Math.random()>0.5 ? 'sr' : 'en';
+  const correct = dir==='sr' ? w.en : w.sr;
+  const distractors = pick(WORDS,3,w.sr).map(d => dir==='sr' ? d.en : d.sr);
+  return {type:'mc', word:w, dir, options:shuffle([correct,...distractors]), correct};
+}
+function genGender() {
+  const n = NOUNS[Math.floor(Math.random()*NOUNS.length)];
+  return {type:'gender', word:n};
+}
+function genVerb() {
+  const v = VERBS[Math.floor(Math.random()*VERBS.length)];
+  const persons = ['ja','ti','on','mi','vi','oni'];
+  const labels = {ja:'ja',ti:'ti',on:'on/ona',mi:'mi',vi:'vi',oni:'oni'};
+  const p = persons[Math.floor(Math.random()*persons.length)];
+  return {type:'verb', word:v, person:p, label:labels[p], answer:v.conj[p]};
+}
+function genAdjGender() {
+  const a = ADJS[Math.floor(Math.random()*ADJS.length)];
+  const genders = ['m','f','n'];
+  const labels = {m:'masculine (muški)',f:'feminine (ženski)',n:'neuter (srednji)'};
+  const g = genders[Math.floor(Math.random()*genders.length)];
+  return {type:'adjgender', word:a, gender:g, label:labels[g], answer:a.forms[g]};
+}
+function genMatch() {
+  const sel = shuffle(WORDS).slice(0,5);
+  return {type:'match', pairs:sel.map(w=>({sr:w.sr,en:w.en})), shEn:shuffle(sel.map(w=>w.en))};
+}
+function genExercise(m) {
+  const gens = {
+    mix: () => { const r=Math.random(); if(r<0.2)return genFlash(); if(r<0.4)return genMC(); if(r<0.55)return genGender(); if(r<0.7)return genVerb(); if(r<0.85)return genAdjGender(); return genMatch(); },
+    flashcards: genFlash,
+    'multiple-choice': genMC,
+    gender: genGender,
+    'verb-conjugation': genVerb,
+    'adj-gender': genAdjGender,
+    match: genMatch,
+  };
+  return (gens[m]||gens.mix)();
+}
+
+// ═══════════════════════════════════════════
+// STATE & RENDER
+// ═══════════════════════════════════════════
+
+let S = {screen:'home', mode:'mix', score:0, total:0, streak:0, best:0, key:0, ex:null, lesson:null};
+
+const $ = s => document.querySelector(s);
+function render() {
+  const app = $('#app');
+  if(S.screen==='home') renderHome(app);
+  else if(S.screen==='practice') renderPractice(app);
+  else if(S.screen==='lessons') renderLessons(app);
+  else if(S.screen==='lesson-detail') renderLessonDetail(app);
+}
+
+function renderHome(app) {
+  app.innerHTML = `
+  <div class="home">
+    <div class="logo-area">
+      <div class="flag">🇷🇸</div>
+      <div class="logo">Srpski</div>
+      <div class="tagline">Serbian for Johann — dobrodošao!</div>
+      <div class="badges">
+        <span class="badge badge-orange">${WORDS.length} words</span>
+        <span class="badge badge-gold">6 grammar lessons</span>
+        <span class="badge badge-green">Beginner → A1</span>
+      </div>
+    </div>
+    <div class="section-title">📚 Learn Grammar</div>
+    <div class="modes" style="margin-bottom:0">
+      <div class="mode full mode-orange" data-screen="lessons">
+        <div class="mode-icon">📖</div>
+        <div class="mode-label">Grammar Lessons</div>
+        <div class="mode-desc">Pronunciation, gender, verbs, cases & essential phrases</div>
+      </div>
+    </div>
+    <div class="section-title">🎯 Practice</div>
+    <div class="modes">
+      <div class="mode full mode-gold" data-mode="mix">
+        <div class="mode-icon">🎲</div>
+        <div class="mode-label">Full Mix</div>
+        <div class="mode-desc">All exercise types — the best way to practice!</div>
+      </div>
+      <div class="mode mode-orange" data-mode="flashcards">
+        <div class="mode-icon">🃏</div>
+        <div class="mode-label">Flashcards</div>
+        <div class="mode-desc">Flip & learn all words</div>
+      </div>
+      <div class="mode mode-green" data-mode="multiple-choice">
+        <div class="mode-icon">✅</div>
+        <div class="mode-label">Multiple Choice</div>
+        <div class="mode-desc">Pick the right translation</div>
+      </div>
+      <div class="mode mode-blue" data-mode="gender">
+        <div class="mode-icon">♂♀⚧</div>
+        <div class="mode-label">Noun Gender</div>
+        <div class="mode-desc">m / f / n — with the ending trick!</div>
+      </div>
+      <div class="mode mode-rose" data-mode="verb-conjugation">
+        <div class="mode-icon">🔄</div>
+        <div class="mode-label">Verb Forms</div>
+        <div class="mode-desc">Conjugate by person</div>
+      </div>
+      <div class="mode mode-purple" data-mode="adj-gender">
+        <div class="mode-icon">🏷️</div>
+        <div class="mode-label">Adjective Forms</div>
+        <div class="mode-desc">dobar / dobra / dobro</div>
+      </div>
+      <div class="mode mode-gold" data-mode="match">
+        <div class="mode-icon">🔗</div>
+        <div class="mode-label">Match Pairs</div>
+        <div class="mode-desc">Connect Serbian ↔ English</div>
+      </div>
+    </div>
+    ${S.best>0?`<div style="margin-top:1rem;color:var(--text3);font-size:0.75rem;text-align:center">🔥 Best streak: ${S.best}</div>`:''}
+  </div>`;
+
+  app.querySelectorAll('[data-mode]').forEach(el=>{
+    el.onclick=()=>{S.screen='practice';S.mode=el.dataset.mode;S.score=0;S.total=0;S.streak=0;S.ex=genExercise(S.mode);S.key=0;render()};
+  });
+  app.querySelector('[data-screen="lessons"]').onclick=()=>{S.screen='lessons';render()};
+}
+
+function renderPractice(app) {
+  const pct = S.total>0?Math.round(S.score/S.total*100):0;
+  const pctCls = pct>=80?'pct-good':pct>=50?'pct-mid':'pct-low';
+  app.innerHTML = `
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div class="header">
+      <button class="back-btn" id="back">← Back</button>
+      <div class="stats">
+        ${S.streak>0?`<span class="streak">🔥 ${S.streak}</span>`:''}
+        <span class="score-text">${S.score}/${S.total}</span>
+        ${S.total>0?`<span class="pct ${pctCls}">${pct}%</span>`:''}
+      </div>
+    </div>
+    ${S.total>0?`<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(pct,100)}%"></div></div>`:''}
+    <div class="exercise-area" id="exArea"></div>
+  </div>`;
+  $('#back').onclick=()=>{S.screen='home';render()};
+  renderEx($('#exArea'));
+}
+
+function renderEx(area) {
+  const ex = S.ex;
+  if(!ex)return;
+  if(ex.type==='flash') renderFlash(area,ex);
+  else if(ex.type==='mc') renderMC(area,ex);
+  else if(ex.type==='gender') renderGenderQ(area,ex);
+  else if(ex.type==='verb') renderVerbQ(area,ex);
+  else if(ex.type==='adjgender') renderAdjQ(area,ex);
+  else if(ex.type==='match') renderMatchQ(area,ex);
+}
+
+function score(ok) {
+  S.total++;
+  if(ok){S.score++;S.streak++;if(S.streak>S.best)S.best=S.streak;}
+  else S.streak=0;
+}
+function next() {S.ex=genExercise(S.mode);S.key++;render();}
+
+function renderFlash(area,ex) {
+  let flipped=false;
+  const front = ex.dir==='sr'?ex.word.sr:ex.word.en;
+  const back = ex.dir==='sr'?ex.word.en:ex.word.sr;
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-orange">Flashcard</span>
+    <div class="flashcard" id="fc">
+      <div class="flash-word">${front}</div>
+      <div class="flash-hint">Tap to flip</div>
+    </div>
+    ${ex.word.note?`<div class="hint">💡 ${ex.word.note}</div>`:''}
+    <button class="btn btn-dark" id="fn">Next →</button>
+  </div>`;
+  $('#fc').onclick=()=>{
+    flipped=!flipped;
+    const fc=$('#fc');
+    if(flipped){
+      fc.classList.add('flipped');
+      fc.innerHTML=`<div class="flash-word">${back}</div>${ex.word.ex?`<div class="flash-example">"${ex.word.ex}"</div>`:''}`;
+    } else {
+      fc.classList.remove('flipped');
+      fc.innerHTML=`<div class="flash-word">${front}</div><div class="flash-hint">Tap to flip</div>`;
+    }
+  };
+  $('#fn').onclick=next;
+}
+
+function renderMC(area,ex) {
+  const prompt = ex.dir==='sr'?ex.word.sr:ex.word.en;
+  const label = ex.dir==='sr'?'What does this mean in English?':'Kako se kaže na srpskom?';
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-gold">Multiple Choice</span>
+    <div class="hint">${label}</div>
+    <div class="prompt">${prompt}</div>
+    <div class="options">${ex.options.map((o,i)=>`<div class="option" data-i="${i}">${o}</div>`).join('')}</div>
+    ${ex.word.cat?`<div class="hint" style="font-size:0.7rem;color:var(--text3)">${ex.word.cat}</div>`:''}
+  </div>`;
+  area.querySelectorAll('.option').forEach(el=>{
+    el.onclick=()=>{
+      if(area.querySelector('.opt-correct'))return;
+      const val=ex.options[el.dataset.i];const ok=val===ex.correct;
+      score(ok);
+      area.querySelectorAll('.option').forEach(o=>{
+        if(o.textContent===ex.correct)o.classList.add('opt-correct');
+        else if(o===el&&!ok)o.classList.add('opt-wrong');
+        else o.classList.add('opt-dim');
+      });
+      const r=document.createElement('div');r.className=`result ${ok?'result-ok':'result-fail'}`;
+      r.textContent=ok?'Tačno! ✓':('Tačan odgovor: '+ex.correct);
+      area.querySelector('.exercise').appendChild(r);
+      setTimeout(next, ok?800:1600);
+    };
+  });
+}
+
+function renderGenderQ(area,ex) {
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-blue">Noun Gender</span>
+    <div class="hint">What is the grammatical gender of:</div>
+    <div class="prompt">${ex.word.sr}</div>
+    <div class="sub-prompt">(${ex.word.en})</div>
+    <div class="gender-btns">
+      <div class="gender-btn" data-g="m" style="border-color:rgba(91,155,213,0.4)">masculine<br><span style="font-size:0.7rem;font-weight:400;color:var(--text3)">muški</span></div>
+      <div class="gender-btn" data-g="f" style="border-color:rgba(224,92,126,0.4)">feminine<br><span style="font-size:0.7rem;font-weight:400;color:var(--text3)">ženski</span></div>
+      <div class="gender-btn" data-g="n" style="border-color:rgba(76,175,125,0.4)">neuter<br><span style="font-size:0.7rem;font-weight:400;color:var(--text3)">srednji</span></div>
+    </div>
+  </div>`;
+  area.querySelectorAll('.gender-btn').forEach(el=>{
+    el.onclick=()=>{
+      if(area.querySelector('.opt-correct'))return;
+      const ok=el.dataset.g===ex.word.gender;score(ok);
+      area.querySelectorAll('.gender-btn').forEach(o=>{
+        if(o.dataset.g===ex.word.gender)o.classList.add('opt-correct');
+        else if(o===el&&!ok)o.classList.add('opt-wrong');
+        else o.classList.add('opt-dim');
+      });
+      const info=document.createElement('div');
+      info.innerHTML=`<div class="detail" style="text-align:center">Plural: <strong style="color:var(--accent)">${ex.word.pl}</strong></div>`;
+      area.querySelector('.exercise').appendChild(info);
+      setTimeout(next,ok?900:1700);
+    };
+  });
+}
+
+function renderVerbQ(area,ex) {
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-green">Verb Conjugation</span>
+    <div class="hint">What is the form of <strong style="color:var(--text)">${ex.word.sr}</strong> (${ex.word.en})</div>
+    <div class="prompt" style="font-size:1.5rem">${ex.label} ___?</div>
+    <input class="text-input" id="vi" placeholder="Type the form..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="btn btn-primary" id="vc">Check</button>
+  </div>`;
+  const inp=$('#vi');
+  const check=()=>{
+    const v=inp.value.trim().toLowerCase();if(!v)return;
+    inp.disabled=true;
+    const ok=v===ex.answer.toLowerCase();score(ok);
+    const ex2=area.querySelector('.exercise');
+    const r=document.createElement('div');r.className=`result ${ok?'result-ok':'result-fail'}`;
+    r.textContent=ok?'Tačno! ✓':'Odgovor: '+ex.answer;
+    const d=document.createElement('div');d.className='detail';
+    const conjugation = Object.entries(ex.word.conj).map(([k,v])=>`${k}: ${v}`).join(' · ');
+    d.textContent=conjugation;
+    const sent=document.createElement('div');sent.className='example-sentence';sent.textContent='"'+ex.word.ex+'"';
+    const b=document.createElement('button');b.className='btn btn-dark';b.textContent='Next →';b.onclick=next;b.style.marginTop='0.25rem';
+    $('#vc').remove();
+    ex2.appendChild(r);ex2.appendChild(d);ex2.appendChild(sent);ex2.appendChild(b);
+  };
+  $('#vc').onclick=check;
+  inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  setTimeout(()=>inp.focus(),100);
+}
+
+function renderAdjQ(area,ex) {
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-purple">Adjective Form</span>
+    <div class="hint">What is the <strong style="color:var(--text)">${ex.label}</strong> form of:</div>
+    <div class="prompt">${ex.word.sr}</div>
+    <div class="sub-prompt">${ex.word.en}</div>
+    <input class="text-input" id="ai" placeholder="Type the form..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="btn btn-primary" id="ac">Check</button>
+  </div>`;
+  const inp=$('#ai');
+  const check=()=>{
+    const v=inp.value.trim().toLowerCase().replace(/^-/,'');if(!v)return;
+    inp.disabled=true;
+    const ans=ex.answer.toLowerCase().replace(/^-/,'');
+    const ok=v===ans;score(ok);
+    const ex2=area.querySelector('.exercise');
+    const r=document.createElement('div');r.className=`result ${ok?'result-ok':'result-fail'}`;
+    r.textContent=ok?'Tačno! ✓':'Odgovor: '+ex.answer;
+    const d=document.createElement('div');d.className='detail';
+    d.textContent=`m: ${ex.word.forms.m} | f: ${ex.word.forms.f} | n: ${ex.word.forms.n}`;
+    const ex3=document.createElement('div');ex3.className='example-sentence';ex3.textContent='"'+ex.word.ex+'"';
+    const b=document.createElement('button');b.className='btn btn-dark';b.textContent='Next →';b.onclick=next;b.style.marginTop='0.25rem';
+    $('#ac').remove();
+    ex2.appendChild(r);ex2.appendChild(d);ex2.appendChild(ex3);ex2.appendChild(b);
+  };
+  $('#ac').onclick=check;
+  inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  setTimeout(()=>inp.focus(),100);
+}
+
+function renderMatchQ(area,ex) {
+  let selSr=null;const matched={};
+  area.innerHTML=`<div class="exercise">
+    <span class="ex-tag tag-gold">Match Pairs</span>
+    <div class="hint">Tap Serbian → then its English match</div>
+    <div class="match-area">
+      <div class="match-col" id="mcSr">${ex.pairs.map(p=>`<div class="match-item" data-sr="${p.sr}">${p.sr}</div>`).join('')}</div>
+      <div class="match-col" id="mcEn">${ex.shEn.map(en=>`<div class="match-item" data-en="${en}">${en}</div>`).join('')}</div>
+    </div>
+  </div>`;
+  area.querySelectorAll('[data-sr]').forEach(el=>{
+    el.onclick=()=>{
+      if(matched[el.dataset.sr])return;
+      area.querySelectorAll('[data-sr]').forEach(o=>o.classList.remove('m-sel'));
+      el.classList.add('m-sel');selSr=el.dataset.sr;
+    };
+  });
+  area.querySelectorAll('[data-en]').forEach(el=>{
+    el.onclick=()=>{
+      if(!selSr||Object.values(matched).includes(el.dataset.en))return;
+      const pair=ex.pairs.find(p=>p.sr===selSr);
+      if(pair&&pair.en===el.dataset.en){
+        matched[selSr]=el.dataset.en;
+        area.querySelector(`[data-sr="${selSr}"]`).classList.remove('m-sel');
+        area.querySelector(`[data-sr="${selSr}"]`).classList.add('m-done');
+        el.classList.add('m-done');selSr=null;
+        if(Object.keys(matched).length===ex.pairs.length){
+          score(true);
+          const r=document.createElement('div');r.className='result result-ok';r.textContent='Sve tačno! ✓';
+          const b=document.createElement('button');b.className='btn btn-dark';b.textContent='Next →';b.onclick=next;
+          area.querySelector('.exercise').appendChild(r);area.querySelector('.exercise').appendChild(b);
+        }
+      } else {
+        el.classList.add('m-wrong');setTimeout(()=>el.classList.remove('m-wrong'),600);
+      }
+    };
+  });
+}
+
+// LESSONS
+
+function renderLessons(app) {
+  app.innerHTML=`
+  <div class="lessons-screen">
+    <div class="header">
+      <button class="back-btn" id="back">← Back</button>
+      <div class="header-title">Grammar Lessons</div>
+      <div></div>
+    </div>
+    <div class="lessons-list">
+      ${LESSONS.map(l=>`
+        <div class="lesson-card" data-id="${l.id}">
+          <div class="lesson-num" style="background:${l.color};color:${l.textColor}">${l.icon}</div>
+          <div class="lesson-info">
+            <div class="lesson-title">${l.title}</div>
+            <div class="lesson-desc">${l.desc}</div>
+          </div>
+          <div class="lesson-arrow">→</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+  $('#back').onclick=()=>{S.screen='home';render()};
+  app.querySelectorAll('.lesson-card').forEach(el=>{
+    el.onclick=()=>{S.lesson=parseInt(el.dataset.id);S.screen='lesson-detail';render()};
+  });
+}
+
+function renderLessonDetail(app) {
+  const lesson = LESSONS.find(l=>l.id===S.lesson);
+  app.innerHTML=`
+  <div class="lessons-screen">
+    <div class="header">
+      <button class="back-btn" id="back">← Lessons</button>
+      <div class="header-title" style="font-size:0.8rem">${lesson.title}</div>
+      <div></div>
+    </div>
+    <div class="lesson-content">${lesson.content}</div>
+  </div>`;
+  $('#back').onclick=()=>{S.screen='lessons';render()};
+}
+
+render();
+</script>
+</body>
+</html>
